@@ -42,6 +42,23 @@
             border-color: rgba(220, 38, 38, 0.4);
         }
 
+        .skill-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255, 255, 255, 0.06);
+            border-top-color: #ef4444; /* Brighter red on hover */
+            box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.3);
+        }
+
+        .skill-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+            color: #ef4444;
+            transition: all 0.3s ease;
+        }
+
         .nav-scrolled {
             background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(10px);
@@ -239,7 +256,7 @@
             <h2 class="text-3xl font-bold mb-16 text-center">Technical <span class="text-red-600">Expertise</span></h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Java -->
-                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                <div class="skill-card p-6 glass rounded-2xl border-t-4 border-t-red-600/60 cursor-default">
                     <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
                         <i class="fa-brands fa-java text-red-500"></i> Java
                     </h4>
@@ -253,7 +270,7 @@
                     </ul>
                 </div>
                 <!-- Web & Design -->
-                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                <div class="skill-card p-6 glass rounded-2xl border-t-4 border-t-red-600/60 cursor-default">
                     <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-code text-red-500"></i> Web & Design
                     </h4>
@@ -267,7 +284,7 @@
                     </ul>
                 </div>
                 <!-- Other Languages -->
-                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                <div class="skill-card p-6 glass rounded-2xl border-t-4 border-t-red-600/60 cursor-default">
                     <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-microchip text-red-500"></i> Systems
                     </h4>
@@ -279,7 +296,7 @@
                     </ul>
                 </div>
                 <!-- Data Structures -->
-                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                <div class="skill-card p-6 glass rounded-2xl border-t-4 border-t-red-600/60 cursor-default">
                     <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-sitemap text-red-500"></i> DS & Concepts
                     </h4>
@@ -352,12 +369,15 @@
                 </a>
 
                 <!-- Go Fish CLI -->
-                <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="java">
+                <a href="https://drive.google.com/file/d/1WcKYWrdTCOI3IhRn52KmX8cMItUOB6pB/view?usp=drive_link" target="_blank" class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 hover:border-red-600/50 transition-all" data-category="java">
                     <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
                         <i class="fa-solid fa-fish text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Go Fish CLI</h3>
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Go Fish CLI</h3>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-red-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
                         <p class="text-gray-400 text-sm mb-6 flex-grow">Command line interface game project demonstrating knowledge of Abstract Data Types.</p>
                         <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
                             <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">JAVA</span>
@@ -365,7 +385,7 @@
                         </div>
                         <div class="text-xs text-gray-500 italic">Role: Backend Developer</div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Library System -->
                 <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="java">
