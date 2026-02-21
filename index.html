@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asher J. Maxwell | Aspiring Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .red-glow {
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .blob {
+            filter: blur(120px);
+            pointer-events: none;
+            position: fixed;
+            z-index: 0;
+        }
+
+        .project-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(220, 38, 38, 0.4);
+        }
+
+        .nav-scrolled {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hidden-item {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .visible-item {
+            display: flex;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        #visit-badge {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- Decorative Background -->
+    <div class="blob w-[40vw] h-[40vw] bg-red-900/20 top-[-10%] left-[-10%] rounded-full"></div>
+    <div class="blob w-[40vw] h-[40vw] bg-red-900/10 bottom-[-10%] right-[-10%] rounded-full"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex flex-col">
+                <a href="#about" class="text-2xl font-black tracking-tighter hover:opacity-80 transition-opacity">
+                    ASHER<span class="text-red-600">MAXWELL</span>
+                </a>
+                <!-- Visit Counter Display -->
+                <div id="visit-badge" class="text-[9px] font-bold uppercase tracking-[0.2em] text-gray-500 mt-1 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full"></span>
+                    Views: <span id="visit-count" class="text-white">...</span>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+                <a href="#about" class="hover:text-red-500 transition-colors">About</a>
+                <a href="#experience" class="hover:text-red-500 transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-red-500 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-red-500 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-red-500 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-40 pb-20 px-6" id="about">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-6 rounded-full border border-red-500/30 bg-red-500/10 text-red-500 text-xs font-bold tracking-widest uppercase">
+                CEO @ Maxwell Definitive Technologies
+            </div>
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter">
+                CRAFTING <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-400">INNOVATION</span><br />
+                THROUGH CODE.
+            </h1>
+            <div class="grid md:grid-cols-3 gap-12 items-start">
+                <div class="md:col-span-2">
+                    <p class="text-xl text-gray-300 mb-6 font-medium">
+                        Creative and detail-oriented Software Engineer & CEO of Maxwell Definitive Technologies.
+                    </p>
+                    <p class="text-lg text-gray-400 mb-10 leading-relaxed">
+                        With over 2 years of professional experience, I lead technical innovation and visual strategy. I specialize in crafting visually compelling designs and robust technical solutions, translating client needs into clear, engaging digital experiences while overseeing all company operations.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <h4 class="text-red-500 text-xs font-bold uppercase tracking-widest mb-4">Soft Skills</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">Leadership</span>
+                                <span class="skill-tag">Creativity</span>
+                                <span class="skill-tag">Communication</span>
+                                <span class="skill-tag">Organization</span>
+                                <span class="skill-tag">Management</span>
+                                <span class="skill-tag">Goal Oriented</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-red-500 text-xs font-bold uppercase tracking-widest mb-4">Education</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm font-bold">University of Technology, Jamaica</p>
+                                    <p class="text-xs text-gray-500">BSc. Computer Science | 2021 - 2027</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold">Cornwall College</p>
+                                    <p class="text-xs text-gray-500">High School Diploma | 2014 - 2019</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-all transform hover:scale-105 inline-block text-center">
+                            Explore Projects
+                        </a>
+                        <a href="#contact" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-bold rounded-lg border border-white/10 backdrop-blur-sm transition-all inline-block text-center">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl hidden md:block">
+                    <h4 class="text-red-500 text-xs font-bold uppercase tracking-widest mb-6">Contact Info</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-red-600"></i>
+                            Montego Bay, St. James, JA
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-red-600"></i>
+                            <a href="mailto:ashermaxwellemployment@outlook.com" class="hover:text-red-500 transition-colors underline decoration-red-600/30">ashermaxwellemployment@outlook.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-globe text-red-600"></i>
+                            <a href="https://maxdeftech.wixsite.com/mdt-ja" target="_blank" class="hover:text-red-500 transition-colors underline decoration-red-600/30">maxdeftech.wixsite.com/mdt-ja</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experience Grid -->
+    <section id="experience" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16">Professional <span class="text-red-600">History</span></h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-12">
+                    <div class="relative pl-8 border-l border-red-600/30">
+                        <div class="absolute left-[-5px] top-0 w-[9px] h-[9px] bg-red-600 rounded-full"></div>
+                        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">2025 - Present</span>
+                        <h3 class="text-xl font-bold mt-1">CEO</h3>
+                        <p class="text-red-400 font-medium mb-2">Maxwell Definitive Technologies</p>
+                        <p class="text-gray-400 text-sm">Lead the overall operation of creative design projects, development projects and oversee all company operations.</p>
+                    </div>
+                    <div class="relative pl-8 border-l border-red-600/30">
+                        <div class="absolute left-[-5px] top-0 w-[9px] h-[9px] bg-red-600 rounded-full"></div>
+                        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">2025 - Present</span>
+                        <h3 class="text-xl font-bold mt-1">Graphic Designer & Web Developer</h3>
+                        <p class="text-red-400 font-medium mb-2">Klaude Global LLC</p>
+                        <p class="text-gray-400 text-sm">Develop, manage and control all web and creative aspects of the company's e-commerce website via Shopify.</p>
+                    </div>
+                </div>
+                <div class="space-y-12">
+                    <div class="relative pl-8 border-l border-red-600/30">
+                        <div class="absolute left-[-5px] top-0 w-[9px] h-[9px] bg-red-600 rounded-full"></div>
+                        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">2024 - Present</span>
+                        <h3 class="text-xl font-bold mt-1">Graphic Designer & Video Editor</h3>
+                        <p class="text-red-400 font-medium mb-2">Global Grain Trading Ltd.</p>
+                        <p class="text-gray-400 text-sm">Handled all creative designs for the company as a solo graphic designer.</p>
+                    </div>
+                    <div class="relative pl-8 border-l border-red-600/30">
+                        <div class="absolute left-[-5px] top-0 w-[9px] h-[9px] bg-red-600 rounded-full"></div>
+                        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">2022 - Present</span>
+                        <h3 class="text-xl font-bold mt-1">Graphic Designer & Asst. Web Dev</h3>
+                        <p class="text-red-400 font-medium mb-2">Maxwell JA Shipping & Logistics</p>
+                        <p class="text-gray-400 text-sm">Handled several intermediate company projects while still a junior designer using WIX.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Skills -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 text-center">Technical <span class="text-red-600">Expertise</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Java -->
+                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                    <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-java text-red-500"></i> Java
+                    </h4>
+                    <ul class="text-xs text-gray-400 space-y-2">
+                        <li>• OOP (Inheritance, Polymorphism)</li>
+                        <li>• Abstraction & Encapsulation</li>
+                        <li>• Clients and Sockets</li>
+                        <li>• Java GUI (AWT and Swing)</li>
+                        <li>• Serialization & JDBC</li>
+                        <li>• Hibernate (ORM)</li>
+                    </ul>
+                </div>
+                <!-- Web & Design -->
+                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                    <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-code text-red-500"></i> Web & Design
+                    </h4>
+                    <ul class="text-xs text-gray-400 space-y-2">
+                        <li>• HTML, CSS, JavaScript</li>
+                        <li>• React + Capacitor</li>
+                        <li>• WIX & Shopify Builder</li>
+                        <li>• Affinity Designer / Photoshop</li>
+                        <li>• DaVinci Resolve / CapCut</li>
+                        <li>• Poster & Logo Design</li>
+                    </ul>
+                </div>
+                <!-- Other Languages -->
+                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                    <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-red-500"></i> Systems
+                    </h4>
+                    <ul class="text-xs text-gray-400 space-y-2">
+                        <li>• <strong>Python:</strong> OOP, Tkinter</li>
+                        <li>• <strong>C:</strong> Pointers, Structs, Enums</li>
+                        <li>• <strong>C++:</strong> Persistence, Structs</li>
+                        <li>• <strong>AI:</strong> Generative Prompting for Web/Mobile Apps</li>
+                    </ul>
+                </div>
+                <!-- Data Structures -->
+                <div class="p-6 glass rounded-2xl border-t-4 border-t-red-600">
+                    <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap text-red-500"></i> DS & Concepts
+                    </h4>
+                    <ul class="text-xs text-gray-400 space-y-2">
+                        <li>• Linked Lists, Stacks, Queues</li>
+                        <li>• Nodes, Maps</li>
+                        <li>• Exception Handling</li>
+                        <li>• System Architecture</li>
+                        <li>• UI/UX Design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Projects -->
+    <section id="projects" class="py-24 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">Featured <span class="text-red-600">Projects</span></h2>
+                    <p class="text-gray-400 max-w-xl">Application of technical knowledge to real-world logistics, healthcare, and finance systems.</p>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex space-x-2 bg-white/5 p-1 rounded-lg border border-white/10">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2 rounded-md text-[10px] font-bold uppercase tracking-widest bg-red-600 text-white transition-all">All</button>
+                    <button onclick="filterProjects('fullstack')" class="filter-btn px-4 py-2 rounded-md text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all">Fullstack</button>
+                    <button onclick="filterProjects('java')" class="filter-btn px-4 py-2 rounded-md text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all">Java</button>
+                    <button onclick="filterProjects('javascript')" class="filter-btn px-4 py-2 rounded-md text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all">JS</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Oppo-JA -->
+                <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="fullstack">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex flex-col items-center justify-center relative text-center">
+                        <span class="text-red-500 font-black text-2xl mb-2">OPPO-JA</span>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-tighter">Ongoing Flagship Project</p>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Opportunity Jamaica</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">A centralized SaaS platform connecting students with employers. Streamlines applications via a recruiter dashboard.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">REACT</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">SUPABASE</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">CAPACITOR</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Team Lead & Architect</div>
+                    </div>
+                </div>
+
+                <!-- Payflow -->
+                <a href="https://dezrine.github.io/PayFlow_Web/" target="_blank" class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 hover:border-red-600/50 transition-all" data-category="javascript">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
+                        <i class="fa-solid fa-money-check-dollar text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Payflow System</h3>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-red-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">HR management system managing employee pay slips, statutory reports, and benefits.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">JAVASCRIPT</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">HTML/CSS</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Full-Stack Dev</div>
+                    </div>
+                </a>
+
+                <!-- Go Fish CLI -->
+                <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="java">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
+                        <i class="fa-solid fa-fish text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Go Fish CLI</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Command line interface game project demonstrating knowledge of Abstract Data Types.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">JAVA</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">ADT</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Backend Developer</div>
+                    </div>
+                </div>
+
+                <!-- Library System -->
+                <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="java">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
+                        <i class="fa-solid fa-book text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Library Management</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">School library system tracking book inventory, loans, and payments using Java.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">JAVA</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">SWING</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Java Developer</div>
+                    </div>
+                </div>
+
+                <!-- Likkle Wisdom -->
+                <a href="https://www.likklewisdom.com" target="_blank" class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 hover:border-red-600/50 transition-all" data-category="fullstack">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
+                        <i class="fa-solid fa-lightbulb text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Likkle Wisdom</h3>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-red-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Jamaican Patois wisdom app sharing authentic translations and personal growth affirmations.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">MOBILE</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">UI/UX</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Designer & Dev</div>
+                    </div>
+                </a>
+
+                <!-- Smart Ship -->
+                <div class="project-item group glass rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer hover:border-red-600/50 transition-all" data-category="java">
+                    <div class="aspect-video bg-gradient-to-br from-red-900/40 to-black p-8 flex items-center justify-center relative">
+                        <i class="fa-solid fa-truck-fast text-5xl text-white/20 group-hover:text-red-500 transition-colors"></i>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold group-hover:text-red-500 transition-colors mb-2">Smart Ship</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Shipping portal handling customer requests and delivery logistics using Java.</p>
+                        <div class="flex flex-wrap gap-2 mb-6 text-[10px] font-bold">
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">JAVA</span>
+                            <span class="px-2 py-1 bg-red-600/10 text-red-400 border border-red-600/20 rounded">LOGISTICS</span>
+                        </div>
+                        <div class="text-xs text-gray-500 italic">Role: Developer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy & Quotes -->
+    <section class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 italic">Philosophy</h2>
+                    <div class="glass p-10 rounded-2xl relative">
+                        <i class="fa-solid fa-quote-left text-red-600/20 text-6xl absolute top-4 left-4"></i>
+                        <p class="text-xl leading-relaxed relative z-10 italic">
+                            "Therefore all things whatsoever ye would that men should do to you, do ye even so to them: for this is the law and the prophets."
+                        </p>
+                        <p class="mt-4 text-red-500 font-bold uppercase tracking-widest text-sm">— Matthew 7:12</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 italic">Learning by Doing</h2>
+                    <div class="space-y-6">
+                        <p class="text-gray-400 border-l-2 border-red-600 pl-4 py-2">
+                            "For the things we have to learn before we can do them, we learn by doing them." <span class="text-white block font-bold text-xs">— Aristotle</span>
+                        </p>
+                        <p class="text-gray-400 border-l-2 border-red-600 pl-4 py-2">
+                            "I am always doing that which I cannot do, in order that I may learn how to do it." <span class="text-white block font-bold text-xs">— Pablo Picasso</span>
+                        </p>
+                        <p class="text-gray-400 border-l-2 border-red-600 pl-4 py-2">
+                            "You don't learn to walk by following rules. You learn by doing, and by falling over." <span class="text-white block font-bold text-xs">— Benjamin Franklin</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-24 px-6 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-5xl font-black mb-8 leading-tight">LET'S BUILD THE <br /><span class="text-red-600 underline decoration-red-600/30 underline-offset-8">FUTURE</span>.</h2>
+                <div class="space-y-6">
+                    <a href="mailto:ashermaxwellemployment@outlook.com" class="flex items-center space-x-4 group cursor-pointer w-fit">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-red-600 group-hover:border-red-600 transition-all">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase font-bold tracking-widest">Email Me</p>
+                            <p class="text-lg group-hover:text-red-500 transition-colors">ashermaxwellemployment@outlook.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="glass p-8 rounded-2xl">
+                <form id="contact-form" class="space-y-6" action="https://formspree.io/f/mjgearwq" method="POST">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Name</label>
+                            <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-red-600 outline-none transition-all" placeholder="Asher Maxwell">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Email</label>
+                            <input type="email" name="email" required class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-red-600 outline-none transition-all" placeholder="email@example.com">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Project Type</label>
+                        <select name="project-type" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-red-600 outline-none transition-all text-gray-400">
+                            <option>Software Development</option>
+                            <option>Graphic Design</option>
+                            <option>Web Development</option>
+                            <option>Other Collaboration</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Message</label>
+                        <textarea name="message" required class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-red-600 outline-none transition-all h-32" placeholder="Tell me about your vision..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-red-600 hover:bg-red-700 font-bold rounded-lg transition-all shadow-lg shadow-red-600/20">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-gray-500 text-xs font-medium uppercase tracking-widest">© 2026 ASHER J. MAXWELL. DESIGNED FOR INNOVATION.</p>
+            <div class="flex space-x-6 text-gray-500">
+                <a href="https://github.com/maxdeftech" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://www.linkedin.com/in/ashermaxwell" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-behance text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'portfolio-visits';
+
+        // RULE 1: STRICT PATH
+        const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'visits');
+
+        const initVisits = async () => {
+            try {
+                // RULE 3: AUTH BEFORE QUERIES
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+
+                    // REAL-TIME LISTENER
+                    onSnapshot(statsRef, (snapshot) => {
+                        if (snapshot.exists()) {
+                            document.getElementById('visit-count').innerText = snapshot.data().count || 0;
+                        } else {
+                            document.getElementById('visit-count').innerText = "1";
+                        }
+                    }, (error) => console.error("Snapshot error:", error));
+
+                    // INCREMENT VISIT
+                    await setDoc(statsRef, { count: increment(1) }, { merge: true });
+                });
+
+            } catch (err) {
+                console.error("Visit counter initialization failed:", err);
+                document.getElementById('visit-count').innerText = "...";
+            }
+        };
+
+        initVisits();
+    </script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Project Filtering Logic
+        function filterProjects(category) {
+            const items = document.querySelectorAll('.project-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                const btnText = btn.innerText.toLowerCase();
+                if (btnText === category || (category === 'javascript' && btnText === 'js')) {
+                    btn.classList.add('bg-red-600', 'text-white');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('bg-red-600', 'text-white');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    item.classList.remove('hidden-item');
+                    item.classList.add('visible-item');
+                } else {
+                    item.classList.add('hidden-item');
+                    item.classList.remove('visible-item');
+                }
+            });
+        }
+
+        // Contact Form Handling
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            const data = new FormData(form);
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    btn.innerText = "MESSAGE SENT!";
+                    btn.classList.replace('bg-red-600', 'bg-green-600');
+                    form.reset();
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.classList.replace('bg-green-600', 'bg-red-600');
+                        btn.disabled = false;
+                    }, 3000);
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                btn.innerText = "ERROR - TRY AGAIN";
+                btn.classList.replace('bg-red-600', 'bg-orange-600');
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-orange-600', 'bg-red-600');
+                    btn.disabled = false;
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
